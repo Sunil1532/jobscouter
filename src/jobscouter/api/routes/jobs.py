@@ -114,7 +114,7 @@ def list_jobs(
         statement = statement.where(col(Job.ai_score) <= max_score)
 
     if source:
-        source_values = [value.strip().lower() for value in source if value.strip()]
+        source_values = [value.strip().casefold() for value in source if value.strip()]
         if source_values:
             statement = statement.where(col(Job.source).in_(source_values))
 
